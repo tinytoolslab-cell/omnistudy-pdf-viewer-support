@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Support and Privacy Policy for Spread PDF Viewer by Tiny Tools Lab." />
+<link rel="icon" href="data:," />
+<title>Spread PDF Viewer — Support &amp; Privacy Policy</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#161616;
+    --ink-2:#3d3d3d;
+    --ink-3:#6b6b6b;
+    --line:#161616;
+    --line-soft:#d9d9d9;
+    --fill:#f4f4f4;
+    --mx: max(20px, (100vw - 760px)/2);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Microsoft YaHei", "PingFang SC", "PingFang TC", sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+  a:hover{ background:var(--fill); }
+
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px 64px; }
+
+  /* Language switcher */
+  .langbar{
+    position:sticky; top:0; z-index:10;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .langbar .label{ font-size:13px; color:var(--ink-3); letter-spacing:.02em; white-space:nowrap; }
+  .lang-group{ display:flex; flex-wrap:wrap; gap:6px; }
+  .lang-btn{
+    appearance:none; background:#fff; color:var(--ink);
+    border:1px solid var(--line); border-radius:6px;
+    min-height:40px; padding:8px 14px;
+    font:inherit; font-size:14px; line-height:1.2; cursor:pointer;
+  }
+  .lang-btn[aria-pressed="true"]{ background:var(--ink); color:#fff; }
+  .lang-btn:focus-visible, .nav-btn:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+
+  /* Title block */
+  .titleblock{ padding:36px 0 8px; }
+  .appname{ font-size:15px; font-weight:600; letter-spacing:.04em; margin:0; }
+  h1{ font-size:32px; line-height:1.25; font-weight:700; letter-spacing:-.01em; margin:10px 0 12px; }
+  .meta{ font-size:14px; color:var(--ink-2); margin:0; }
+  .meta + .meta{ margin-top:2px; }
+
+  .navrow{ display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 8px; }
+  .nav-btn{
+    display:inline-flex; align-items:center; min-height:40px; padding:8px 16px;
+    border:1px solid var(--line); border-radius:6px; text-decoration:none; font-size:15px; font-weight:600; background:#fff;
+  }
+
+  section{ padding-top:36px; }
+  h2{
+    font-size:24px; line-height:1.3; font-weight:700; margin:0 0 6px;
+    padding-bottom:10px; border-bottom:2px solid var(--line);
+  }
+  h3{ font-size:18px; font-weight:700; margin:28px 0 12px; }
+  p{ margin:10px 0; color:var(--ink); }
+  .lead{ color:var(--ink-2); font-size:15px; margin-top:8px; }
+
+  /* How to use */
+  .howto{ list-style:none; margin:0; padding:0; counter-reset:step; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .howto li{
+    display:grid; grid-template-columns:40px 1fr; gap:4px 12px;
+    padding:14px 16px; border-bottom:1px solid var(--line-soft);
+  }
+  .howto li:last-child{ border-bottom:none; }
+  .howto .num{
+    grid-row:span 2; width:28px; height:28px; border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; margin-top:2px;
+  }
+  .howto .t{ font-weight:700; font-size:16px; }
+  .howto .d{ color:var(--ink-2); font-size:15px; }
+  kbd{
+    font-family:inherit; font-size:.92em; font-weight:600;
+    border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; background:#fff; white-space:nowrap;
+  }
+
+  /* FAQ */
+  .faq{ border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .faq-item{ padding:16px; border-bottom:1px solid var(--line-soft); }
+  .faq-item:last-child{ border-bottom:none; }
+  .faq-q{ font-weight:700; margin:0 0 4px; }
+  .faq-a{ margin:0; color:var(--ink-2); font-size:15px; }
+
+  /* Contact */
+  .contact-box{ border:1px solid var(--line); border-radius:8px; padding:18px 16px; }
+  .contact-box ul{ margin:10px 0 0; padding-left:20px; color:var(--ink-2); font-size:15px; }
+  .contact-box li{ margin:6px 0; }
+  .mail{
+    display:inline-block; margin-top:6px; font-size:17px; font-weight:700; word-break:break-all;
+    border:1px solid var(--line); border-radius:6px; padding:10px 14px; text-decoration:none; background:#fff;
+  }
+
+  /* Privacy */
+  .policy{ border:1px solid var(--line); border-radius:8px; padding:6px 18px 14px; }
+  .policy h4{ font-size:16px; margin:20px 0 4px; }
+  .policy p{ color:var(--ink-2); font-size:15px; margin:4px 0 10px; }
+  .effective{
+    display:inline-block; border:1px solid var(--line); border-radius:6px; padding:6px 12px;
+    font-size:14px; font-weight:600; margin-top:10px; background:var(--fill);
+  }
+
+  footer{ margin-top:48px; padding-top:16px; border-top:1px solid var(--line-soft); font-size:13px; color:var(--ink-3); }
+  footer p{ color:var(--ink-3); margin:4px 0; font-size:13px; }
+
+  @media (max-width:560px){
+    h1{ font-size:27px; }
+    h2{ font-size:21px; }
+    .howto li{ grid-template-columns:32px 1fr; padding:12px 12px; }
+    .wrap{ padding:0 16px 56px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar" role="group" aria-label="Language">
+    <span class="label" id="langLabel">Language</span>
+    <div class="lang-group">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" aria-pressed="false">简体中文</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" aria-pressed="false">繁體中文</button>
+    </div>
+  </div>
+
+  <header class="titleblock">
+    <p class="appname">Spread PDF Viewer</p>
+    <h1 id="pageTitle">Support &amp; Privacy Policy</h1>
+    <p class="meta" id="publisherLine">Publisher: Tiny Tools Lab</p>
+    <p class="meta" id="effectiveLine">Privacy Policy effective date: November 29, 2026</p>
+    <nav class="navrow" aria-label="Contents">
+      <a class="nav-btn" href="#support" id="navSupport">Support</a>
+      <a class="nav-btn" href="#privacy" id="navPrivacy">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <!-- ============ SUPPORT ============ -->
+  <section id="support" aria-labelledby="supportTitle">
+    <h2 id="supportTitle">Support</h2>
+    <p class="lead" id="supportLead">How to use Spread PDF Viewer, answers to common questions, and how to reach us about bugs.</p>
+
+    <h3 id="howtoTitle">How to use</h3>
+    <ol class="howto" id="howtoList"></ol>
+
+    <h3 id="faqTitle">Frequently Asked Questions</h3>
+    <div class="faq" id="faqList"></div>
+
+    <h3 id="contactTitle">Contact</h3>
+    <div class="contact-box">
+      <p id="contactLead" style="margin-top:0;">This page is the primary support channel. Please check “How to use” and the FAQ first — most questions are answered there.</p>
+      <p id="contactBug" style="margin-bottom:0;">For bug reports only, email us at:</p>
+      <a class="mail" href="mailto:tinytoolslab.apps@gmail.com">tinytoolslab.apps@gmail.com</a>
+      <ul id="contactList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY POLICY ============ -->
+  <section id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <p class="lead" id="privacyIntro">Spread PDF Viewer is published by Tiny Tools Lab. This policy explains how the app handles information.</p>
+    <span class="effective" id="privacyEffective">Effective date: November 29, 2026</span>
+    <div class="policy" id="policyBody" style="margin-top:16px;"></div>
+  </section>
+
+  <footer>
+    <p id="footerApp">Spread PDF Viewer — Tiny Tools Lab</p>
+    <p>© 2026 Tiny Tools Lab. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<script>
+var I18N = {
+  "en": {
+    htmlLang: "en",
+    pageTitle: "Support & Privacy Policy",
+    publisherLine: "Publisher: Tiny Tools Lab",
+    effectiveLine: "Privacy Policy effective date: November 29, 2026",
+    navSupport: "Support",
+    navPrivacy: "Privacy Policy",
+    supportTitle: "Support",
+    supportLead: "How to use Spread PDF Viewer, answers to common questions, and how to reach us about bugs.",
+    howtoTitle: "How to use",
+    howto: [
+      ["Turn pages", "Use the arrow keys, <kbd>A</kbd> / <kbd>D</kbd> keys, or scroll to turn pages."],
+      ["Mark a page", "Press <kbd>M</kbd> or tap the triangle at the top-right corner of a page to mark it."],
+      ["All pages overview", "Press <kbd>G</kbd> to open the overview. Use the seek bar on the right to move through pages, and tap a page to jump to it."],
+      ["Marker", "Drag to draw. The marker snaps to horizontal or vertical — 90° only."],
+      ["Arrow", "Drag in any direction to draw an arrow."],
+      ["Text", "Tap to add text. Press <kbd>Enter</kbd> to finish, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> for a new line."],
+      ["Hide", "Drag to cover part of a page. Tap a hidden part to peek at what is underneath."],
+      ["Edit mode", "Tap the pencil button to enter edit mode. You can move annotations, and delete them with the − button."],
+      ["Undo", "Undo is unlimited while a book is open. Closing a book confirms your changes and clears the undo history."],
+      ["Export", "Export saves a PDF with your markers, arrows and text. Hidden parts are never exported."]
+    ],
+    faqTitle: "Frequently Asked Questions",
+    faq: [
+      ["Where is my data stored?", "All books and annotations are stored only inside the app on your device. Nothing is sent to external servers."],
+      ["What happens if I delete the app?", "Deleting the app deletes all books and annotations stored in it. Deleted data cannot be recovered."],
+      ["What happens to PDFs I import?", "Imported PDFs are copied into the app. Deleting the original file does not affect the copy inside the app."],
+      ["Are hidden parts included when I export?", "No. Hidden parts are never included in exported PDFs."],
+      ["Does the app collect personal data?", "No. The app collects no personal data. See the Privacy Policy below for details."]
+    ],
+    contactTitle: "Contact",
+    contactLead: "This page is the primary support channel. Please check “How to use” and the FAQ first — most questions are answered there.",
+    contactBug: "For bug reports only, email us at:",
+    contactList: [
+      "When reporting a bug, please include your device, your OS version, and a description of the problem.",
+      "We do not provide individual how-to support or accept feature requests by email.",
+      "Questions already covered in the FAQ may not receive an individual reply."
+    ],
+    privacyTitle: "Privacy Policy",
+    privacyIntro: "Spread PDF Viewer is published by Tiny Tools Lab. This policy explains how the app handles information.",
+    privacyEffective: "Effective date: November 29, 2026",
+    policy: [
+      ["1. No collection of personal data", "The app does not collect, store, or transmit any personal data."],
+      ["2. No network connections", "The app makes no network connections and sends no data to external servers. It works fully offline."],
+      ["3. Data stored on your device", "Books you import and annotations you create are stored only inside the app on your device."],
+      ["4. Deleting your data", "If you delete the app or its data, all books and annotations stored in the app are deleted and cannot be recovered."],
+      ["5. No sharing with third parties", "We do not share any data with third parties, because the app collects no data to share."],
+      ["6. No analytics or advertising tracking", "The app does not use any third-party analytics or advertising tracking."],
+      ["7. Children’s privacy", "The app does not collect personal data from anyone, including children."],
+      ["8. Changes to this policy", "If we change this policy, we will post the updated policy on this page with a new effective date."],
+      ["9. Contact", "If you have questions about this policy, contact us at tinytoolslab.apps@gmail.com."]
+    ],
+    footerApp: "Spread PDF Viewer — Tiny Tools Lab"
+  },
+  "ja": {
+    htmlLang: "ja",
+    pageTitle: "サポート & プライバシーポリシー",
+    publisherLine: "発行元：Tiny Tools Lab",
+    effectiveLine: "プライバシーポリシー施行日：2026年11月29日",
+    navSupport: "サポート",
+    navPrivacy: "プライバシーポリシー",
+    supportTitle: "サポート",
+    supportLead: "Spread PDF Viewer の使い方、よくある質問への回答、不具合の連絡方法をまとめています。",
+    howtoTitle: "使い方",
+    howto: [
+      ["ページをめくる", "矢印キー、<kbd>A</kbd> / <kbd>D</kbd> キー、またはスクロールでページをめくれます。"],
+      ["ページに印を付ける", "<kbd>M</kbd> キーを押すか、ページ右上の三角をタップすると印を付けられます。"],
+      ["全ページ一覧", "<kbd>G</kbd> キーで一覧を開きます。右側のシークバーでページを移動し、ページをタップするとそのページへジャンプします。"],
+      ["マーカー", "ドラッグして描きます。マーカーは横または縦（90°）にのみ描けます。"],
+      ["矢印", "任意の方向へドラッグして矢印を描けます。"],
+      ["テキスト", "タップしてテキストを追加します。<kbd>Enter</kbd> で確定、<kbd>Ctrl</kbd>+<kbd>Enter</kbd> で改行します。"],
+      ["かくす（Hide）", "ドラッグしてページの一部を覆います。覆った部分をタップすると、中をのぞけます。"],
+      ["編集モード", "鉛筆ボタンをタップすると編集モードに入ります。注釈を移動したり、「−」ボタンで削除したりできます。"],
+      ["元に戻す", "本を開いている間は、回数無制限で元に戻せます。本を閉じると変更が確定し、履歴は消去されます。"],
+      ["書き出し（Export）", "マーカー、矢印、テキストを含む PDF として書き出します。かくした部分は決して書き出されません。"]
+    ],
+    faqTitle: "よくある質問",
+    faq: [
+      ["データはどこに保存されますか？", "すべての本と注釈は、お使いの端末内のアプリの中にのみ保存されます。外部サーバーへ送信されることはありません。"],
+      ["アプリを削除するとどうなりますか？", "アプリを削除すると、アプリ内に保存されたすべての本と注釈が削除されます。削除したデータは復元できません。"],
+      ["取り込んだ PDF はどうなりますか？", "取り込んだ PDF はアプリ内にコピーされます。元のファイルを削除しても、アプリ内のコピーには影響しません。"],
+      ["かくした部分は書き出しに含まれますか？", "いいえ。かくした部分が書き出した PDF に含まれることは決してありません。"],
+      ["アプリは個人データを収集しますか？", "いいえ。アプリは個人データを収集しません。詳しくは下記のプライバシーポリシーをご覧ください。"]
+    ],
+    contactTitle: "お問い合わせ",
+    contactLead: "このページが主なサポート窓口です。まず「使い方」と「よくある質問」をご確認ください。ほとんどの疑問はそちらで解決します。",
+    contactBug: "不具合の報告のみ、メールで受け付けます：",
+    contactList: [
+      "不具合を報告する際は、お使いの端末、OS のバージョン、問題の内容をお知らせください。",
+      "使い方に関する個別のサポートや、機能追加のご要望はメールでは受け付けていません。",
+      "よくある質問で回答済みのご質問には、個別に返信しない場合があります。"
+    ],
+    privacyTitle: "プライバシーポリシー",
+    privacyIntro: "Spread PDF Viewer は Tiny Tools Lab が発行しています。本ポリシーは、本アプリにおける情報の取り扱いについて説明します。",
+    privacyEffective: "施行日：2026年11月29日",
+    policy: [
+      ["1. 個人データの収集なし", "本アプリは、個人データを収集、保存、送信することはありません。"],
+      ["2. ネットワーク通信なし", "本アプリはネットワーク接続を行わず、外部サーバーへデータを送信しません。完全にオフラインで動作します。"],
+      ["3. 端末内への保存", "取り込んだ本と作成した注釈は、お使いの端末内のアプリの中にのみ保存されます。"],
+      ["4. データの削除", "アプリまたはそのデータを削除すると、アプリ内に保存されたすべての本と注釈が削除され、復元できません。"],
+      ["5. 第三者への提供なし", "本アプリはデータを収集しないため、第三者とデータを共有することはありません。"],
+      ["6. 解析・広告トラッキングなし", "本アプリは、第三者による解析ツールや広告トラッキングを使用しません。"],
+      ["7. 子どものプライバシー", "本アプリは、子どもを含むいかなる方からも個人データを収集しません。"],
+      ["8. 本ポリシーの変更", "本ポリシーを変更する場合は、新しい施行日とともに、このページに掲載します。"],
+      ["9. お問い合わせ", "本ポリシーに関するご質問は、tinytoolslab.apps@gmail.com までご連絡ください。"]
+    ],
+    footerApp: "Spread PDF Viewer — Tiny Tools Lab"
+  },
+  "zh-CN": {
+    htmlLang: "zh-CN",
+    pageTitle: "支持与隐私政策",
+    publisherLine: "发布者：Tiny Tools Lab",
+    effectiveLine: "隐私政策生效日期：2026年11月29日",
+    navSupport: "支持",
+    navPrivacy: "隐私政策",
+    supportTitle: "支持",
+    supportLead: "Spread PDF Viewer 的使用方法、常见问题解答，以及错误报告的联系方式。",
+    howtoTitle: "使用方法",
+    howto: [
+      ["翻页", "使用方向键、<kbd>A</kbd> / <kbd>D</kbd> 键或滚动来翻页。"],
+      ["标记页面", "按 <kbd>M</kbd> 键或点按页面右上角的三角形即可标记页面。"],
+      ["全部页面总览", "按 <kbd>G</kbd> 键打开总览。使用右侧的进度条浏览页面，点按页面即可跳转到该页面。"],
+      ["标记笔", "拖动绘制。标记笔仅可沿水平或垂直方向绘制（90°）。"],
+      ["箭头", "向任意方向拖动即可绘制箭头。"],
+      ["文本", "点按添加文本。按 <kbd>Enter</kbd> 完成，按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 换行。"],
+      ["遮盖（Hide）", "拖动以遮盖页面的一部分。点按被遮盖的部分，可以查看其下方的内容。"],
+      ["编辑模式", "点按铅笔按钮进入编辑模式。您可以移动注释，并使用“−”按钮将其删除。"],
+      ["撤销", "打开书籍期间可无限次撤销。关闭书籍将确认您的更改并清除撤销历史记录。"],
+      ["导出", "导出为包含标记笔、箭头和文本的 PDF。被遮盖的部分绝不会被导出。"]
+    ],
+    faqTitle: "常见问题",
+    faq: [
+      ["我的数据存储在哪里？", "所有书籍和注释仅存储在您设备上的应用内。不会发送到外部服务器。"],
+      ["删除应用会怎样？", "删除应用将删除其中存储的所有书籍和注释。已删除的数据无法恢复。"],
+      ["导入的 PDF 会怎样？", "导入的 PDF 会被复制到应用中。删除原始文件不会影响应用中的副本。"],
+      ["导出时会包含被遮盖的部分吗？", "不会。被遮盖的部分绝不会包含在导出的 PDF 中。"],
+      ["应用会收集个人数据吗？", "不会。本应用不收集任何个人数据。详情请参阅下方的隐私政策。"]
+    ],
+    contactTitle: "联系我们",
+    contactLead: "本页面是主要的支持渠道。请先查看“使用方法”和“常见问题”，大多数问题都可以在那里找到答案。",
+    contactBug: "仅接受错误报告，邮箱：",
+    contactList: [
+      "报告错误时，请提供您的设备、操作系统版本以及问题描述。",
+      "我们不通过电子邮件提供一对一的使用指导，也不接受功能请求。",
+      "对于常见问题中已解答的问题，我们可能不会单独回复。"
+    ],
+    privacyTitle: "隐私政策",
+    privacyIntro: "Spread PDF Viewer 由 Tiny Tools Lab 发布。本政策说明本应用如何处理信息。",
+    privacyEffective: "生效日期：2026年11月29日",
+    policy: [
+      ["1. 不收集个人数据", "本应用不收集、存储或传输任何个人数据。"],
+      ["2. 无网络连接", "本应用不建立网络连接，也不会向外部服务器发送任何数据。可完全离线使用。"],
+      ["3. 数据仅存储在设备上", "您导入的书籍和创建的注释仅存储在您设备上的应用内。"],
+      ["4. 删除数据", "如果您删除应用或其数据，应用中存储的所有书籍和注释将被删除，且无法恢复。"],
+      ["5. 不与第三方共享", "我们不会与第三方共享任何数据，因为本应用不收集任何可供共享的数据。"],
+      ["6. 无分析与广告跟踪", "本应用不使用任何第三方分析或广告跟踪。"],
+      ["7. 儿童隐私", "本应用不收集任何人（包括儿童）的个人数据。"],
+      ["8. 本政策的变更", "如果我们变更本政策，将在此页面发布更新后的政策，并注明新的生效日期。"],
+      ["9. 联系我们", "如对本政策有疑问，请通过 tinytoolslab.apps@gmail.com 与我们联系。"]
+    ],
+    footerApp: "Spread PDF Viewer — Tiny Tools Lab"
+  },
+  "zh-TW": {
+    htmlLang: "zh-TW",
+    pageTitle: "支援與隱私權政策",
+    publisherLine: "發布者：Tiny Tools Lab",
+    effectiveLine: "隱私權政策生效日期：2026年11月29日",
+    navSupport: "支援",
+    navPrivacy: "隱私權政策",
+    supportTitle: "支援",
+    supportLead: "Spread PDF Viewer 的使用方式、常見問題解答，以及錯誤回報的聯絡方式。",
+    howtoTitle: "使用方式",
+    howto: [
+      ["翻頁", "使用方向鍵、<kbd>A</kbd> / <kbd>D</kbd> 鍵或捲動來翻頁。"],
+      ["標記頁面", "按 <kbd>M</kbd> 鍵或點按頁面右上角的三角形即可標記頁面。"],
+      ["全部頁面總覽", "按 <kbd>G</kbd> 鍵開啟總覽。使用右側的進度條瀏覽頁面，點按頁面即可跳轉到該頁面。"],
+      ["標記筆", "拖曳繪製。標記筆僅可沿水平或垂直方向繪製（90°）。"],
+      ["箭頭", "向任意方向拖曳即可繪製箭頭。"],
+      ["文字", "點按新增文字。按 <kbd>Enter</kbd> 完成，按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 換行。"],
+      ["遮蓋（Hide）", "拖曳以遮蓋頁面的一部分。點按被遮蓋的部分，可以查看其下方的內容。"],
+      ["編輯模式", "點按鉛筆按鈕進入編輯模式。您可以移動註解，並使用「−」按鈕將其刪除。"],
+      ["復原", "開啟書籍期間可無限次復原。關閉書籍將確認您的變更並清除復原記錄。"],
+      ["匯出", "匯出為包含標記、箭頭和文字的 PDF。被遮蓋的部分絕不會被匯出。"]
+    ],
+    faqTitle: "常見問題",
+    faq: [
+      ["我的資料儲存在哪裡？", "所有書籍和註解僅儲存在您裝置上的應用程式內。不會傳送到外部伺服器。"],
+      ["刪除應用程式會怎樣？", "刪除應用程式將刪除其中儲存的所有書籍和註解。已刪除的資料無法復原。"],
+      ["匯入的 PDF 會怎樣？", "匯入的 PDF 會被複製到應用程式中。刪除原始檔案不會影響應用程式中的副本。"],
+      ["匯出時會包含被遮蓋的部分嗎？", "不會。被遮蓋的部分絕不會包含在匯出的 PDF 中。"],
+      ["應用程式會收集個人資料嗎？", "不會。本應用程式不收集任何個人資料。詳情請參閱下方的隱私權政策。"]
+    ],
+    contactTitle: "聯絡我們",
+    contactLead: "本頁面是主要的支援管道。請先查看「使用方式」和「常見問題」，大多數問題都可以在那裡找到答案。",
+    contactBug: "僅接受錯誤回報，電子郵件：",
+    contactList: [
+      "回報錯誤時，請提供您的裝置、作業系統版本以及問題描述。",
+      "我們不透過電子郵件提供一對一的使用指導，也不接受功能請求。",
+      "對於常見問題中已解答的問題，我們可能不會個別回覆。"
+    ],
+    privacyTitle: "隱私權政策",
+    privacyIntro: "Spread PDF Viewer 由 Tiny Tools Lab 發布。本政策說明本應用程式如何處理資訊。",
+    privacyEffective: "生效日期：2026年11月29日",
+    policy: [
+      ["1. 不收集個人資料", "本應用程式不收集、儲存或傳輸任何個人資料。"],
+      ["2. 無網路連線", "本應用程式不建立網路連線，也不會向外部伺服器傳送任何資料。可完全離線使用。"],
+      ["3. 資料僅儲存在裝置上", "您匯入的書籍和建立的註解僅儲存在您裝置上的應用程式內。"],
+      ["4. 刪除資料", "如果您刪除應用程式或其資料，應用程式中儲存的所有書籍和註解將被刪除，且無法復原。"],
+      ["5. 不與第三方分享", "我們不會與第三方分享任何資料，因為本應用程式不收集任何可供分享的資料。"],
+      ["6. 無分析與廣告追蹤", "本應用程式不使用任何第三方分析或廣告追蹤。"],
+      ["7. 兒童隱私", "本應用程式不收集任何人（包括兒童）的個人資料。"],
+      ["8. 本政策的變更", "如果我們變更本政策，將在此頁面發布更新後的政策，並註明新的生效日期。"],
+      ["9. 聯絡我們", "如對本政策有疑問，請透過 tinytoolslab.apps@gmail.com 與我們聯絡。"]
+    ],
+    footerApp: "Spread PDF Viewer — Tiny Tools Lab"
+  }
+};
+
+function setText(id, value){ var el = document.getElementById(id); if(el) el.textContent = value; }
+
+function render(lang){
+  var d = I18N[lang] || I18N.en;
+  document.documentElement.lang = d.htmlLang;
+  document.title = "Spread PDF Viewer — " + d.pageTitle;
+  setText("pageTitle", d.pageTitle);
+  setText("publisherLine", d.publisherLine);
+  setText("effectiveLine", d.effectiveLine);
+  setText("navSupport", d.navSupport);
+  setText("navPrivacy", d.navPrivacy);
+  setText("supportTitle", d.supportTitle);
+  setText("supportLead", d.supportLead);
+  setText("howtoTitle", d.howtoTitle);
+  setText("faqTitle", d.faqTitle);
+  setText("contactTitle", d.contactTitle);
+  setText("contactLead", d.contactLead);
+  setText("contactBug", d.contactBug);
+  setText("privacyTitle", d.privacyTitle);
+  setText("privacyIntro", d.privacyIntro);
+  setText("privacyEffective", d.privacyEffective);
+  setText("footerApp", d.footerApp);
+
+  var howto = document.getElementById("howtoList");
+  howto.innerHTML = "";
+  d.howto.forEach(function(item, i){
+    var li = document.createElement("li");
+    var num = document.createElement("span"); num.className = "num"; num.textContent = String(i+1);
+    var t = document.createElement("span"); t.className = "t"; t.textContent = item[0];
+    var desc = document.createElement("span"); desc.className = "d"; desc.innerHTML = item[1];
+    li.appendChild(num); li.appendChild(t); li.appendChild(desc);
+    howto.appendChild(li);
+  });
+
+  var faq = document.getElementById("faqList");
+  faq.innerHTML = "";
+  d.faq.forEach(function(item){
+    var div = document.createElement("div"); div.className = "faq-item";
+    var q = document.createElement("p"); q.className = "faq-q"; q.textContent = item[0];
+    var a = document.createElement("p"); a.className = "faq-a"; a.textContent = item[1];
+    div.appendChild(q); div.appendChild(a); faq.appendChild(div);
+  });
+
+  var cl = document.getElementById("contactList");
+  cl.innerHTML = "";
+  d.contactList.forEach(function(text){
+    var li = document.createElement("li"); li.textContent = text; cl.appendChild(li);
+  });
+
+  var pol = document.getElementById("policyBody");
+  pol.innerHTML = "";
+  d.policy.forEach(function(item){
+    var h = document.createElement("h4"); h.textContent = item[0];
+    var p = document.createElement("p"); p.textContent = item[1];
+    pol.appendChild(h); pol.appendChild(p);
+  });
+
+  var btns = document.querySelectorAll(".lang-btn");
+  for(var j=0;j<btns.length;j++){
+    btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === lang ? "true" : "false");
+  }
+}
+
+var buttons = document.querySelectorAll(".lang-btn");
+for(var i=0;i<buttons.length;i++){
+  buttons[i].addEventListener("click", function(){
+    render(this.getAttribute("data-lang"));
+  });
+}
+
+(function init(){
+  var nav = (navigator.language || "en").toLowerCase();
+  var initial = "en";
+  if(nav.indexOf("ja") === 0) initial = "ja";
+  else if(nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hk") === 0 || nav.indexOf("zh-mo") === 0) initial = "zh-TW";
+  else if(nav.indexOf("zh") === 0) initial = "zh-CN";
+  render(initial);
+})();
+</script>
+</body>
+</html>
